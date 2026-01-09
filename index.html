@@ -7,12 +7,34 @@
     <link rel="stylesheet" href="calculator.css">
 </head>
 <body>
-    
-
-
-
-
-
+    <div class="calculator">
+        <input type="text" id="display" disabled>
+        <div class="buttons">
+            <button class="first-row" onclick="clearDisplay()">C</button>
+            <button class="first-row" onclick="appendValue('7')">7</button>
+            <button class="first-row" onclick="appendValue('8')">8</button>
+            <button class="first-row" onclick="appendValue('9')">9</button>
+        </div>
+        <div>    
+            <button class="second-row" onclick="appendValue('/')">/</button>
+            <button class="second-row" onclick="appendValue('4')">4</button>
+            <button class="second-row" onclick="appendValue('5')">5</button>
+            <button class="second-row" onclick="appendValue('6')">6</button>
+        </div>
+        <div>
+            <button class="third-row" onclick="appendValue('*')">*</button>
+            <button class="third-row" onclick="appendValue('1')">1</button>
+            <button class="third-row" onclick="appendValue('2')">2</button>
+            <button class="third-row" onclick="appendValue('3')">3</button>
+        </div>
+        <div>
+            <button class="fourth-row" onclick="appendValue('-')">-</button>
+            <button class="fourth-row" onclick="appendValue('0')">0</button>
+            <button class="fourth-row" onclick="appendValue('.')">.</button>
+            <button class="fourth-row" onclick="calculateResult()">=</button>
+            <button class="fourth-row" onclick="appendValue('+')">+</button>
+        </div>
+    </div>
 
 
 
