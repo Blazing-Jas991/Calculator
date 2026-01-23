@@ -1,6 +1,6 @@
-let curNumber;
-let prevNumber;
-let calOperation;
+let curNumber = '';
+let prevNumber = '';
+let calOperation = '';
 
 const calculate = (curNumber, calOperation, prevNumber) => {
     let result;
@@ -24,8 +24,6 @@ const calculate = (curNumber, calOperation, prevNumber) => {
 
 };
 
-console.log(calculate(3, '*', 4));
-
 const display = document.querySelector('.display');
 const equalSign = document.querySelector('.result-btn');
 const numberButton = document.querySelectorAll('.number-btn');
@@ -38,6 +36,8 @@ display.textContent = '';
 numberButton.forEach(button => {
     button.addEventListener('click', () => {
         let number = button.textContent;
+        curNumber = number;
+        console.log('this is curNumber:', curNumber);
 
         if(display.textContent === '') {
             display.textContent = number;
@@ -51,6 +51,9 @@ operatorButton.forEach(button => {
     button.addEventListener('click', () => {
         let operator = button.textContent;
         decimalButton.disabled = false;
+        prevNumber = curNumber;
+        curNumber = '';
+        console.log('this is prevNumber:', prevNumber);
 
         if(display.textContent === '') {
             return;
