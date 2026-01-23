@@ -50,6 +50,7 @@ numberButton.forEach(button => {
 operatorButton.forEach(button => {
     button.addEventListener('click', () => {
         let operator = button.textContent;
+        decimalButton.disabled = false;
 
         if(display.textContent === '') {
             return;
@@ -61,6 +62,7 @@ operatorButton.forEach(button => {
 
 decimalButton.addEventListener('click', () => {
     display.textContent += '.';
+    decimalButton.disabled = true;
 });
 
 equalSign.addEventListener('click', () => {
