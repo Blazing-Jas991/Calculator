@@ -1,27 +1,22 @@
 let curNumber = '';
 let prevNumber = '';
-let calOperation = '';
+let calOperator = '';
+let result;
 
-const calculate = (curNumber, calOperation, prevNumber) => {
-    let result;
-    switch(calOperation) {
-        case '+':
-            result = prevNumber + curNumber;
-            break;
-        case '-':
-            result = prevNumber - curNumber;
-            break;
-        case '/':
-            result = prevNumber / curNumber;
-            break;
-        case '*':
-            result = prevNumber * curNumber;
-            break;
-        default:
-            return;
+
+
+const calculate = (curNumber, calOperator, prevNumber) => {
+    if(calOperator === '+') {
+        result = parseInt(prevNumber) + parseInt(curNumber);
+    } else if(calOperator === '-') {
+        result = prevNumber - curNumber;
+    } else if(calOperator === '/' && prevNumber !== 0) {
+        result = prevNumber / curNumber
+    } else if(calOperator === '*') {
+        result = prevNumber * curNumber;
+    } else {
+        result = '';
     };
-    return result;
-
 };
 
 const display = document.querySelector('.display');
@@ -50,15 +45,18 @@ numberButton.forEach(button => {
 operatorButton.forEach(button => {
     button.addEventListener('click', () => {
         let operator = button.textContent;
+        calOperator = operator;
+        console.log('this is Operator:', operator);
+
         decimalButton.disabled = false;
         prevNumber = curNumber;
         curNumber = '';
         console.log('this is prevNumber:', prevNumber);
 
-        if(display.textContent === '') {
-            return;
-        } else {
+        if(display.textContent !== '') {
             display.textContent += operator;
+        } else {
+            display.textContent = '';
         };
     });
 });
@@ -69,8 +67,9 @@ decimalButton.addEventListener('click', () => {
 });
 
 equalSign.addEventListener('click', () => {
-    calculate();
-    display.textContent = curNumber;
+    calculate(curNumber, calOperator, prevNumber);
+    curNumber = result;
+    display.textContent = result;
 });
 
 clearButton.addEventListener('click', () => {
