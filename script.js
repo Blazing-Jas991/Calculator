@@ -2,12 +2,11 @@ let curNumber = '';
 let prevNumber = '';
 let calOperator = '';
 let result;
-
-
+let decimal = '.';
 
 const calculate = (curNumber, calOperator, prevNumber) => {
     if(calOperator === '+') {
-        result = parseInt(prevNumber) + parseInt(curNumber);
+        result = parseFloat(prevNumber) + parseFloat(curNumber);
     } else if(calOperator === '-') {
         result = prevNumber - curNumber;
     } else if(calOperator === '/' && prevNumber !== 0) {
@@ -31,7 +30,7 @@ display.textContent = '';
 numberButton.forEach(button => {
     button.addEventListener('click', () => {
         let number = button.textContent;
-        curNumber = number;
+        curNumber += number;
         console.log('this is curNumber:', curNumber);
 
         if(display.textContent === '') {
@@ -62,7 +61,8 @@ operatorButton.forEach(button => {
 });
 
 decimalButton.addEventListener('click', () => {
-    display.textContent += '.';
+    display.textContent += decimal;
+    curNumber += decimal;
     decimalButton.disabled = true;
 });
 
@@ -70,8 +70,14 @@ equalSign.addEventListener('click', () => {
     calculate(curNumber, calOperator, prevNumber);
     curNumber = result;
     display.textContent = result;
+    calOperator = '';
+    console.log(curNumber);
 });
 
 clearButton.addEventListener('click', () => {
     display.textContent = '';
+    curNumber = '';
+    prevNumber = '';
+    calOperator = '';
+    decimalButton.disabled = false;
 });
