@@ -30,7 +30,7 @@
 }
 
 .result-btn {
-    grid-column: 1 / span 4;
+    grid-column: 1 / span 3;
     background-color: #eee;
     padding: 10px;
     text-align: center;
@@ -41,4 +41,8 @@
 button {
     padding: 15px;
     font-size: 1em;
+}
+
+.backspace-btn {
+    margin-bottom: 5px;
 }

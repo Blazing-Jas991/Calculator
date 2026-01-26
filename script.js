@@ -1,9 +1,5 @@
-let curNumber = '';
-let prevNumber = '';
-let calOperator = '';
-let result;
-let decimal = '.';
 
+/*
 const calculate = (curNumber, calOperator, prevNumber) => {
     if(calOperator === '+') {
         result = parseFloat(prevNumber) + parseFloat(curNumber);
@@ -17,6 +13,40 @@ const calculate = (curNumber, calOperator, prevNumber) => {
         result = '';
     };
 };
+*/
+let curNumber = '';
+let prevNumber = '';
+let calOperator = '';
+let decimal = '.';
+
+function calculate() {
+    let result;
+    const prev = parseFloat(prevNumber);
+    const current = parseFloat(curNumber);
+
+    if (isNaN(prev) || isNaN(current) || calOperator === null) return;
+
+    switch (calOperator) {
+        case '+':
+            result = prev + current;
+            break;
+        case '-':
+            result = prev - current;
+            break;
+        case '*':
+            result = prev * current;
+            break;
+        case '/':
+            result = prev / current;
+            break;
+        default:
+            return;
+    }
+    curNumber = result.toString();
+    calOperator = null;
+    prevNumber = '';
+    display.textContent = curNumber;
+};
 
 const display = document.querySelector('.display');
 const equalSign = document.querySelector('.result-btn');
@@ -24,8 +54,10 @@ const numberButton = document.querySelectorAll('.number-btn');
 const operatorButton = document.querySelectorAll('.operator-btn');
 const decimalButton = document.querySelector('.decimal-btn');
 const clearButton = document.querySelector('#clear-btn');
+const backspace = document.querySelector('.backspace-btn');
 
-display.textContent = '';
+
+// display.textContent = '';
 
 numberButton.forEach(button => {
     button.addEventListener('click', () => {
@@ -45,12 +77,18 @@ operatorButton.forEach(button => {
     button.addEventListener('click', () => {
         let operator = button.textContent;
         calOperator = operator;
+        display.textContent += calOperator;
         console.log('this is Operator:', operator);
 
         decimalButton.disabled = false;
         prevNumber = curNumber;
         curNumber = '';
         console.log('this is prevNumber:', prevNumber);
+        
+        if (curNumber !== '') return;
+        if (prevNumber !== '') {
+            calculate(); // If an operator is pressed again, calculate the previous operation
+        };
 
         if(display.textContent !== '') {
             display.textContent += operator;
@@ -67,9 +105,7 @@ decimalButton.addEventListener('click', () => {
 });
 
 equalSign.addEventListener('click', () => {
-    calculate(curNumber, calOperator, prevNumber);
-    curNumber = result;
-    display.textContent = result;
+    calculate();
     calOperator = '';
     console.log(curNumber);
 });
