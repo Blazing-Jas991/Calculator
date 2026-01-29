@@ -43,30 +43,59 @@ const operatorButton = document.querySelectorAll('.operator-btn');
 const decimalButton = document.querySelector('.decimal-btn');
 const clearButton = document.querySelector('#clear-btn');
 const backspace = document.querySelector('.backspace-btn');
+document.addEventListener('keydown', keyboardKeys);
 
+function keyboardKeys(e) {
+    const key = e.key;
+
+    if(key >= '0' && key <= '9') {
+        ;
+    };
+
+    if(key === '+' || key === '-' || key === '*' || key === '/') {
+        operatorLog(key)
+    }
+
+    if(key === '.') {
+        decimalPoint();
+    };
+    
+    if(key === 'Enter' || key === '=') {
+        equals();
+    };
+
+    if(key === 'Escape' || key === 'c' || key === 'C') {
+        clear();
+    };
+
+    if(key === 'Backspace') {
+        deleteButton();
+    };
+};
 
 display.textContent = '';
 
 numberButton.forEach(button => {
-    button.addEventListener('click', () => {
-        let number = button.textContent;
-        // Assign the first number that is pressed to 'CurNumber' if 'CurNumber' is empty
-        // or if 'CurNumber' isn't empty(meaning another number was assigned initially), then add the number to the 'CurNumber's current value.
-        if(curNumber === '') {
-            curNumber = number;
-        } else {
-            curNumber += number;
-        };
-        // If the display screen is empty, display the number pressed,
-        // But if it's not empty, then add the number that was pressed to whatever number that is already on the screen
-        if(display.textContent === '') {
-            display.textContent = number;
-        } else {
-            display.textContent += number;
-        };
-        console.log("This is the current Number:", curNumber);
-    });
-}); 
+    button.addEventListener('click', keyLogs)});
+
+function keyLogs(button) {
+    let number = button.textContent;
+    // Assign the first number that is pressed to 'CurNumber' if 'CurNumber' is empty
+    // or if 'CurNumber' isn't empty(meaning another number was assigned initially), then add the number to the 'CurNumber's current value.
+    if(curNumber === '') {
+        curNumber = number;
+    } else {
+        curNumber += number;
+    };
+    // If the display screen is empty, display the number pressed,
+    // But if it's not empty, then add the number that was pressed to whatever number that is already on the screen
+    if(display.textContent === '') {
+        display.textContent = number;
+    } else {
+        display.textContent += number;
+    };
+    console.log("This is the current Number:", curNumber);
+};
 
 operatorButton.forEach(button => {
     button.addEventListener('click', () => {
@@ -115,14 +144,14 @@ function handleOperator(operator) {
     };
 };
 
-
-decimalButton.addEventListener('click', () => {
+function decimalPoint() {
     display.textContent += decimal;
     curNumber += decimal;
     decimalButton.disabled = true;
-});
+};
+decimalButton.addEventListener('click', decimalPoint);
 
-equalSign.addEventListener('click', () => {
+function equals() {
     if(curNumber !== '' && calOperator !== '' && prevNumber !== '') {
         calculate();
     } else if(calOperator === '' || prevNumber === ''){
@@ -137,16 +166,17 @@ equalSign.addEventListener('click', () => {
     
     display.textContent = curNumber;
     console.log("This is the answer and the new current Number:", curNumber);
+};
+equalSign.addEventListener('click', equals)
 
-});
-
-clearButton.addEventListener('click', () => {
+function clear() {
     display.textContent = '';
     curNumber = '';
     prevNumber = '';
     calOperator = '';
     decimalButton.disabled = false;
-});
+};
+clearButton.addEventListener('click', clear);
 
 function deleteButton() {
     display.textContent = display.textContent.slice(0, -1);
