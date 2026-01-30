@@ -2,9 +2,10 @@ let curNumber = '';
 let prevNumber = '';
 let calOperator = '';
 let decimal = '.';
+let result;
 
 function calculate() {
-    let result;
+    
     const prev = parseFloat(prevNumber);
     const current = parseFloat(curNumber);
 
@@ -53,8 +54,8 @@ function keyboardKeys(e) {
     };
 
     if(key === '+' || key === '-' || key === '*' || key === '/') {
-        operatorLog(key)
-    }
+        
+    };
 
     if(key === '.') {
         decimalPoint();
@@ -76,26 +77,25 @@ function keyboardKeys(e) {
 display.textContent = '';
 
 numberButton.forEach(button => {
-    button.addEventListener('click', keyLogs)});
-
-function keyLogs(button) {
-    let number = button.textContent;
-    // Assign the first number that is pressed to 'CurNumber' if 'CurNumber' is empty
-    // or if 'CurNumber' isn't empty(meaning another number was assigned initially), then add the number to the 'CurNumber's current value.
-    if(curNumber === '') {
-        curNumber = number;
-    } else {
-        curNumber += number;
-    };
-    // If the display screen is empty, display the number pressed,
-    // But if it's not empty, then add the number that was pressed to whatever number that is already on the screen
-    if(display.textContent === '') {
-        display.textContent = number;
-    } else {
-        display.textContent += number;
-    };
-    console.log("This is the current Number:", curNumber);
-};
+    button.addEventListener('click', () => {
+        let number = button.textContent;
+        // Assign the first number that is pressed to 'CurNumber' if 'CurNumber' is empty
+        // or if 'CurNumber' isn't empty(meaning another number was assigned initially), then add the number to the 'CurNumber's current value.
+        if(curNumber === '') {
+            curNumber = number;
+        } else {
+            curNumber += number;
+        };
+        // If the display screen is empty, display the number pressed,
+        // But if it's not empty, then add the number that was pressed to whatever number that is already on the screen
+        if(display.textContent === '' || display.textContent === result) {
+            display.textContent = number;
+        } else {
+            display.textContent += number;
+        };
+        console.log("This is the current Number:", curNumber);
+    });
+}); 
 
 operatorButton.forEach(button => {
     button.addEventListener('click', () => {
@@ -106,6 +106,10 @@ operatorButton.forEach(button => {
         if(curNumber !== '' && operator !== '') {
             calculate();
             calOperator = operator;
+        };
+
+        if(display.textContent === result) {
+            curNumber = result;
         };
 // If the 'curNumber' has already been assigned a value and I click on an operator button, 
 // Move the 'curNumber's ' value to the 'preNumber' value and store it, and make the 'curNumber' empty so I can input another value;
@@ -135,7 +139,7 @@ operatorButton.forEach(button => {
 function handleOperator(operator) {
     const lastChar = display.textContent.slice(-1);
 
-  // If last char is an operator, replace it
+  // If last character is an operator, replace it
     if (['+', '-', '*', '/'].includes(lastChar)) {
         display.textContent = display.textContent.slice(0, -1) + operator;
     } else {
@@ -154,6 +158,9 @@ decimalButton.addEventListener('click', decimalPoint);
 function equals() {
     if(curNumber !== '' && calOperator !== '' && prevNumber !== '') {
         calculate();
+        result = curNumber;
+        curNumber = '';
+        display.textContent = result;
     } else if(calOperator === '' || prevNumber === ''){
         curNumber = '';
         prevNumber = ''
@@ -164,7 +171,7 @@ function equals() {
         calOperator = '';
     };
     
-    display.textContent = curNumber;
+    
     console.log("This is the answer and the new current Number:", curNumber);
 };
 equalSign.addEventListener('click', equals)
