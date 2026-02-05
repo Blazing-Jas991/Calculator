@@ -15,8 +15,6 @@ const backspace = document.querySelector('.backspace-btn');
 document.addEventListener('keydown', keyboardKeys);
 
 function calculate() {
-
-
     switch (calOperator) {
         case '+':
             result = parseFloat(prevNumber) + parseFloat(curNumber);
@@ -28,11 +26,7 @@ function calculate() {
             result = prevNumber * curNumber;
             break;
         case '/':
-            if(prev === '0'){
-                result = 'Error';
-            } else {
-                result = prevNumber / curNumber;
-            };
+            result = prevNumber / curNumber;
             break;
         default:
             return;
@@ -64,38 +58,35 @@ function keyboardOperatorKeys(operator) {
     };
 
     if(display.textContent === '') {
-        // display.textContent = '';
-        calOperator = '';
-        operator = null;
+        return;
     } else if(display.textContent !== '' && calOperator !== '' ) {
-        // operator = null;
         handleOperator(calOperator);
     } else if(display.textContent !== '' && calOperator === '') {
         calOperator = operator;
         display.textContent += calOperator;
-    }; 
-    decimalButton.disabled = false;
+    };
 };
 
 
 function keyboardNumberKeys(number) {
-
     if(curNumber === '' && display.textContent === '') {
-            curNumber = number;
-            display.textContent = curNumber;
-        } else if(display.textContent !== '' && curNumber === '') {
-            curNumber += number;
-            display.textContent += curNumber;
-        } else if(curNumber !== '' && display.textContent !== '') {
-            curNumber += number;
-            display.textContent += number;
-        } else {
-            return;
-    };
-
-    if(display.textContent === result) {
+        curNumber = number;
         display.textContent = curNumber;
+    } else if(display.textContent !== '' && display.textContent !== result && curNumber === '') {
+        curNumber += number;
+        display.textContent += curNumber;
+        decimalButton.disabled = false;
+    } else if(curNumber !== '' && display.textContent !== '') {
+        curNumber += number;
+        display.textContent += number;
+    } else if(display.textContent === result && curNumber === '') {
+        curNumber = number;
+        display.textContent = curNumber;
+        decimalButton.disabled = false;
+    } else {
+        return;
     };
+        
 };
 
 numberButton.forEach(button => {
@@ -105,19 +96,19 @@ numberButton.forEach(button => {
         if(curNumber === '' && display.textContent === '') {
             curNumber = number;
             display.textContent = curNumber;
-        } else if(display.textContent !== '' && curNumber === '') {
-            curNumber = number;
+        } else if(display.textContent !== '' && display.textContent !== result && curNumber === '') {
+            curNumber += number;
             display.textContent += curNumber;
+            decimalButton.disabled = false;
         } else if(curNumber !== '' && display.textContent !== '') {
             curNumber += number;
             display.textContent += number;
-        } else {
-            return;
-        };
-
-        if(display.textContent === result) {
+        } else if(display.textContent === result && curNumber === '') {
             curNumber = number;
             display.textContent = curNumber;
+            decimalButton.disabled = false;
+        } else {
+            return;
         };
     });
 }); 
@@ -125,7 +116,7 @@ numberButton.forEach(button => {
 operatorButton.forEach(button => {
     button.addEventListener('click', () => {
         let operator = button.textContent;
-        
+
         if(curNumber !== '' && calOperator !== '') {
             calculate();
             calOperator = operator;
@@ -144,19 +135,15 @@ operatorButton.forEach(button => {
         };
 
         if(display.textContent === '') {
-            // display.textContent = '';
-            calOperator = '';
-            operator = null;
+            return;
         } else if(display.textContent !== '' && calOperator !== '' ) {
-            // operator = null;
-            handleOperator(calOperator);
+            calOperator = operator;
+            handleOperator(operator);
         } else if(display.textContent !== '' && calOperator === '') {
             calOperator = operator;
             display.textContent += calOperator;
-        }; 
-        decimalButton.disabled = false;
+        };
     });
-    
 });
 
 function handleOperator(operator) {
@@ -172,9 +159,17 @@ function handleOperator(operator) {
 };
 
 function decimalPoint() {
-    display.textContent += decimal;
-    curNumber += decimal;
-    decimalButton.disabled = true;
+    if(display.textContent === '') {
+        return;
+    } else if(display.textContent !== '' && curNumber !== '') {
+        display.textContent += decimal;
+        curNumber += decimal;
+        decimalButton.disabled = true;
+    } else if(curNumber !== '' && calOperator !== '' && prevNumber !== '') {
+        display.textContent += decimal;
+        curNumber += decimal;
+        decimalButton.disabled = true;
+    };
 };
 decimalButton.addEventListener('click', decimalPoint);
 
@@ -198,29 +193,26 @@ function clear() {
 clearButton.addEventListener('click', clear);
 
 function deleteButton() {
+    if(display.textContent === result) {
+        display.textContent = '';
+    };
+
     if(curNumber !== '' && calOperator === '') {
         curNumber = curNumber.slice(0, -1);
-        console.log("This is the new current number:", curNumber);
         display.textContent = display.textContent.slice(0, -1);
     } else if(curNumber !== '' && prevNumber !== '') {
         curNumber = curNumber.slice(0, -1);
-        console.log("This is the new current number:", curNumber);
         display.textContent = display.textContent.slice(0, -1);
     } else if(curNumber === '' && calOperator !== '') {
         calOperator = '';
-        console.log("This is now the Operator:", calOperator);
         display.textContent = display.textContent.slice(0, -1);
     } else if(curNumber === '' && calOperator === '') {
         prevNumber = prevNumber.slice(0, -1);
         prevNumber = curNumber;
-        console.log("This is the new previous number:", prevNumber);
         display.textContent = display.textContent.slice(0, -1);
     };
-
-    if(display.textContent === result) {
-        clear();
-    };
 };
+
 backspace.addEventListener('click', deleteButton);
 
 function keyboardKeys(e) {
@@ -235,7 +227,15 @@ function keyboardKeys(e) {
     };
 
     if(key === '.') {
+        e.preventDefault();
         decimalPoint();
+        decimalButton.disabled = true;
+    };
+
+    if(key === 'Enter') {
+        e.preventDefault();
+        equals();
+        return;
     };
 
     if(key === 'Escape' || key === 'c' || key === 'C') {
@@ -243,18 +243,9 @@ function keyboardKeys(e) {
     };
 
     if(key === 'Backspace') {
+        e.preventDefault();
         deleteButton();
-        if(display.textContent === result) {
-            clear();
-        };
+        return;
     };
 };
 
-document.addEventListener('keydown', (e) => {
-    let key = e.key
-    if(e.key === 'Enter') {
-        e.preventDefault();
-        equals();
-        return;
-    };
-});
