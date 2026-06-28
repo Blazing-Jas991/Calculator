@@ -1,50 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Simple Calculator Display</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2 class="disclaimer-text">
+      This is a Basic Calculator. <br />
+      Please note that the "%" sign is used for calculating percentages <br />
+      and not as a modulo operator in this case. <br> The parentheses key isn't functional yet.
+    <h2>
     <div class="calculator">
-            <!-- Display panel -->
-        <div class="display" id="display"></div>
-        <!-- <input type="text" class="display" id="display" readonly> -->
-        <div class="calculator-keys">
-            <!-- Number buttons -->
-            <div class="row">
-                <button id="clear-btn">C</button>
-                <button class="number-btn">1</button>
-                <button class="number-btn">2</button>
-                <button class="number-btn">3</button>
-            </div>
-            <div class="row">
-                <button class="operator-btn">*</button>
-                <button class="number-btn">4</button>
-                <button class="number-btn">5</button>
-                <button class="number-btn">6</button>
-            </div>
-            <div class="row">
-                <button class="operator-btn">+</button>
-                <button class="number-btn">7</button>
-                <button class="number-btn">8</button>
-                <button class="number-btn">9</button>
-            </div>
-            <div class="row">
-                <button class="operator-btn">-</button>
-                <button class="percentage-btn">%</button>
-                <button class="number-btn">0</button>
-                <button class="decimal-btn">.</button>
-            </div>
-            <div class="row">
-                <button class="operator-btn">/</button>
-                <button class="result-btn">=</button>
-                <button class="backspace-btn">Del</button>
-            </div>
+      <!-- Display panel -->
+      <div class="display" id="display"></div>
+      <!-- <input type="text" class="display" id="display" readonly> -->
+      <div class="calculator-keys">
+        <!-- Number buttons -->
+        <div class="row">
+          <button id="clear-btn">C</button>
+          <button class="backspace-btn">Del</button>
+          <button class="decimal-btn">.</button>
+          <button class="operator-btn">/</button>
         </div>
+        <div class="row">
+          <button class="number-btn">1</button>
+          <button class="number-btn">2</button>
+          <button class="number-btn">3</button>
+          <button class="operator-btn">*</button>
+        </div>
+        <div class="row">
+          <button class="number-btn">4</button>
+          <button class="number-btn">5</button>
+          <button class="number-btn">6</button>
+          <button class="operator-btn">+</button>
+        </div>
+        <div class="row">
+          <button class="number-btn">7</button>
+          <button class="number-btn">8</button>
+          <button class="number-btn">9</button>
+          <button class="operator-btn">-</button>
+        </div>
+        <div class="row">
+          <button class="parentheses-btn">( )</button>
+          <button class="number-btn">0</button>
+          <button class="result-btn">=</button>
+          <button class="operator-btn">%</button>
+        </div>
+      </div>
     </div>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
